@@ -30,7 +30,7 @@ Both online modes use **room codes** over PeerJS (WebRTC data channels):
 How the netcode works:
 
 - **Host-authoritative:** the host runs the full game simulation. The guest sends its inputs and renders interpolated snapshots of the host's world.
-- **Roles:** the host is **P1** (WASD + Space + Left Shift). The guest is **P2** (Arrow keys + Enter + Right Shift), even for 1v1.
+- **Roles:** online host and guest share the same controls: **WASD + Space + Left Shift**, even for 1v1.
 - **No pause online:** the run keeps going; `Esc` does not pause an online match.
 - **Rematch:** after a result, the host can restart instantly; the guest's **REQUEST REMATCH** button asks the host to start the next round.
 - **Disconnects:** if the rival leaves or drops, you return to the menu with a notice so you can host or join a new room.
@@ -74,11 +74,13 @@ After deployment, share the HTTPS URL. Each player opens it on their own device;
 
 ## Controls
 
-| | P1 (Host online) | P2 (Guest online) | P3 |
+| | P1 (Host online) | P2 (Guest online) | P3 (Online CPU) |
 |---|---|---|---|
-| Drive | `W` `A` `S` `D` | Arrow keys | `I` `J` `K` `L` |
-| Fire | `Space` | `Enter` | `O` |
-| Boost | `Left Shift` | `Right Shift` | `P` |
+| Drive | `W` `A` `S` `D` | `W` `A` `S` `D` | `W` `A` `S` `D` |
+| Fire | `Space` | `Space` | `Space` |
+| Boost | `Left Shift` | `Left Shift` | `Left Shift` |
+
+In online modes, the host and guest share the P1 controls, and the CPU also uses those controls (the CPU drives itself via its own AI).
 
 **Menu:** `←` / `→` switch modes · `1`–`5` jump to a mode · `Enter` / `Space` deploys a local mode or hosts an online room · `Enter` in the room-code box joins a room.
 

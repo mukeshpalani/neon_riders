@@ -801,8 +801,8 @@
     else move = toFoe + strafe * Math.PI * .5;
 
     // sidestep incoming fire
-    const outnumbered = G.duelType === 'team' &&
-      G.players.filter(q => q !== p && q.state === 'alive').length > 1;
+    // The online CPU behaves like the 1v CPU bot, so it is not treated as "outnumbered".
+    const outnumbered = false;
     const dodgeRange = outnumbered ? 150 : 215;
     const dodgeStep = outnumbered ? .62 : .85;
     let dodging = false;
@@ -3906,21 +3906,23 @@
     G.mode = 'duel';
     G.duelType = type;
     startGame('duel', { duelType: type });
+    // Online riders share the host's control scheme (P1 keys).
+    for (const p of G.players) p.keys = RIDERS[0].keys;
     const p2 = G.players.find(p => p.idx === 1);
     if (p2) p2.isRemote = true;
     ui.hint.innerHTML = role === 'host'
       ? (type === 'team'
-        ? 'ONLINE 2V1 · YOU ARE <b>P1</b> · RIVAL IS <b>P2</b> · FOCUS THE <b>CPU</b>'
-        : 'ONLINE 1V1 · YOU ARE <b>P1</b> · RIVAL IS <b>P2</b> · FIRST TO <b>5</b>')
+        ? 'ONLINE 2V1 · YOU ARE <b>P1</b> · RIVAL IS <b>P2</b> · FOCUS THE <b>CPU</b> · SAME CONTROLS'
+        : 'ONLINE 1V1 · YOU ARE <b>P1</b> · RIVAL IS <b>P2</b> · FIRST TO <b>5</b> · SAME CONTROLS')
       : (type === 'team'
-        ? 'ONLINE 2V1 · YOU ARE <b>P2</b> · HOST IS <b>P1</b> · FOCUS THE <b>CPU</b>'
-        : 'ONLINE 1V1 · YOU ARE <b>P2</b> · HOST IS <b>P1</b> · FIRST TO <b>5</b>');
+        ? 'ONLINE 2V1 · YOU ARE <b>P2</b> · HOST IS <b>P1</b> · FOCUS THE <b>CPU</b> · SAME CONTROLS'
+        : 'ONLINE 1V1 · YOU ARE <b>P2</b> · HOST IS <b>P1</b> · FIRST TO <b>5</b> · SAME CONTROLS');
     ui.hint.classList.add('show');
     G.hintT = 12;
     showBanner(
       type === 'team' ? 'ONLINE 2V1' : 'ONLINE 1V1',
       type === 'team' ? 'SQUAD LINKED' : 'RIVALS LINKED',
-      role === 'host' ? 'YOU ARE P1 · RIVAL IS P2' : 'YOU ARE P2 · HOST IS P1',
+      role === 'host' ? 'YOU ARE P1 · RIVAL IS P2 · SAME CONTROLS' : 'YOU ARE P2 · HOST IS P1 · SAME CONTROLS',
       3.2, 'boss'
     );
   }
@@ -3943,7 +3945,7 @@
     NET.events.length = 0;
     startOnlineGame('guest', duelType);
     NET.lastSnapAt = performance.now();
-    NET.inputTimer = setInterval(sendGuestInput, 33);
+    NET.inputTimer = setInterval(sendGuestInput, 16);
     NET.watchTimer = setInterval(netWatchdog, 1000);
   }
 
