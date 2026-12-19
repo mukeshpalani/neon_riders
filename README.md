@@ -2,6 +2,8 @@
 
 A neon-soaked, top-down arena game for **1–3 players** — local co-op plus **online 1v1 and 2-players-vs-CPU duels**. Pick a mode from the menu carousel, drive, shoot, survive endless waves, and settle rivalries in first-to-5 takedown duels. Built with plain HTML5 Canvas, WebAudio, and PeerJS (WebRTC) — no build step.
 
+play game : https://neon-riders.netlify.app/
+
 ## Modes
 
 The main menu shows **one mode at a time** in a mode switcher. Five modes are available:
